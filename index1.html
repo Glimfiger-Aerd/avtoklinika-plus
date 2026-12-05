@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АвтоКлиника+ — Автосервис в Химках (Клязьма-Старбеево)</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --card: #141922;
+      --card-2: #1b2230;
+      --border: #273142;
+      --text: #f3f6fa;
+      --muted: #9aa7ba;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --r: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 15, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .menu { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .menu a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: #232c3d; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; }
+
+    /* Главный блок */
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.14), transparent 52%);
+    }
+    .place {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 720px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Секции */
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: 0; }
+    .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Услуги */
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .srv-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .srv-card ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .srv-card li { padding: 3px 0 3px 14px; position: relative; }
+    .srv-card li::before { content: "•"; color: var(--accent); position: absolute; left: 0; }
+
+    /* Фотографии и работы */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tab.active, .tab:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: var(--card-2);
+    }
+    .photo-body { padding: 14px 16px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(249, 115, 22, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .photo-body h3 { font-size: 1rem; margin-bottom: 5px; }
+    .photo-body p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Форма заявки */
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+
+    .msg {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .msg.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+    .msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fee2e2;
+    }
+
+    .info-line {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .info-line:last-child { border-bottom: 0; }
+    .info-line small { display: block; color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      padding: 22px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3, .form-layout { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+    @media (max-width: 500px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">АвтоКлиника<span>+</span></a>
+      <nav class="menu">
+        <a href="#works">Работы</a>
+        <a href="#photos">Фото</a>
+        <a href="#request">Заявка</a>
+        <a href="#address">Адрес</a>
+      </nav>
+      <a href="#request" class="btn btn-sm">Оставить заявку</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="place">Московская область, Химки, мкр. Клязьма-Старбеево</div>
+      <h1>Автосервис «АвтоКлиника+» — кузов, слесарка и ремонт ДВС</h1>
+      <p>Ознакомьтесь с направлениями работ и примерами ремонта, выберите нужную группу и отправьте заявку с описанием проблемы и параметрами автомобиля.</p>
+      <div class="hero-btns">
+        <a href="#request" class="btn">Заполнить заявку</a>
+        <a href="https://yandex.ru/maps/org/avtoklinika_/21037848069/gallery/" target="_blank" rel="noopener" class="btn btn-ghost">Фото на Яндекс.Картах</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2 class="sec-title">Направления работ</h2>
+      <p class="sec-sub">Три основные группы работ доступны при оформлении заявки.</p>
+
+      <div class="grid-3">
+        <article class="srv-card">
+          <div>
+            <h3>1. Кузовные работы</h3>
+            <ul>
+              <li>Восстановление геометрии и стапельные работы</li>
+              <li>Рихтовка, ремонт вмятин, замена порогов и арок</li>
+              <li>Подготовка и окраска деталей кузова</li>
+              <li>Ремонт пластика и полировка</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pickGroup('Кузовные работы')">Выбрать кузовные работы</button>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <h3>2. Слесарно-монтажные работы</h3>
+            <ul>
+              <li>Ремонт ходовой части и подвески</li>
+              <li>Обслуживание и замена тормозной системы</li>
+              <li>Ремонт рулевого управления и приводов</li>
+              <li>ТО: масла, фильтры, жидкости и узлы</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pickGroup('Слесарно-монтажные работы')">Выбрать слесарно-монтажные</button>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <h3>3. Ремонт ДВС</h3>
+            <ul>
+              <li>Диагностика двигателя и выявление неисправностей</li>
+              <li>Замена ремней и цепей ГРМ, сальников и прокладок</li>
+              <li>Ремонт ГБЦ и устранение течей масла/антифриза</li>
+              <li>Капитальный ремонт двигателей</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pickGroup('Ремонт ДВС')">Выбрать ремонт ДВС</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="top-bar">
+        <div>
+          <h2 class="sec-title">Фотографии работ и цехов</h2>
+          <p class="sec-sub" style="margin-bottom: 0;">Фильтр по группам работ — для своих фото замените ссылки в массиве <code>PHOTOS</code>.</p>
+        </div>
+        <div class="tabs" id="tabs">
+          <button type="button" class="tab active" data-filter="all">Все</button>
+          <button type="button" class="tab" data-filter="Кузовные работы">Кузовные работы</button>
+          <button type="button" class="tab" data-filter="Слесарно-монтажные работы">Слесарно-монтажные</button>
+          <button type="button" class="tab" data-filter="Ремонт ДВС">Ремонт ДВС</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="photo-grid"></div>
+    </div>
+  </section>
+
+  <section id="request">
+    <div class="wrap">
+      <h2 class="sec-title">Оформление заявки</h2>
+      <p class="sec-sub">Укажите группу работ, автомобиль, год выпуска, проблему и контакты — заявка придёт в Telegram.</p>
+
+      <div class="form-layout">
+        <form class="box" id="req-form">
+          <div class="field">
+            <label for="workGroup">Группа работ *</label>
+            <select id="workGroup" required>
+              <option value="Кузовные работы">1. Кузовные работы</option>
+              <option value="Слесарно-монтажные работы">2. Слесарно-монтажные работы</option>
+              <option value="Ремонт ДВС">3. Ремонт ДВС</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="car">Марка и модель автомобиля *</label>
+              <input type="text" id="car" placeholder="Например: Hyundai Solaris" required />
+            </div>
+            <div class="field">
+              <label for="year">Год выпуска *</label>
+              <input type="number" id="year" min="1970" max="2026" placeholder="2018" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="problem">Описание проблемы *</label>
+            <textarea id="problem" placeholder="Опишите неисправность или какие работы нужны..." required></textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="contact">Контакты (телефон или мессенджер) *</label>
+              <input type="text" id="contact" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <div class="field">
+              <label for="name">Имя</label>
+              <input type="text" id="name" placeholder="Иван" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="send-btn" style="width: 100%;">Отправить заявку</button>
+          <div class="msg" id="msg"></div>
+        </form>
+
+        <aside class="box" id="address">
+          <h3 style="margin-bottom: 8px;">АвтоКлиника+</h3>
+          <div class="info-line">
+            <small>Адрес</small>
+            Московская область, Химки, микрорайон Клязьма-Старбеево
+          </div>
+          <div class="info-line">
+            <small>Карточка организации</small>
+            <a href="https://yandex.ru/maps/org/avtoklinika_/21037848069?si=19wgcu1w2gvnrgqtd6n5dfg0cc" target="_blank" rel="noopener" style="color: var(--accent);">Открыть на Яндекс.Картах →</a>
+          </div>
+          <div class="info-line">
+            <small>Группы работ в заявке</small>
+            Кузовные работы • Слесарно-монтажные работы • Ремонт ДВС
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">АвтоКлиника+ • Химки, мкр. Клязьма-Старбеево</div>
+  </footer>
+
+  <script>
+    const BOT_CONFIG = {
+      token: '9265390812:AAGmwsmNEYq6qUUKlHrntXvgR9GgLC6RCNE',
+      chatId: '-5078443010'
+    };
+
+    // Замените ссылки img на свои фото из репозитория (например: './img/body.jpg'), если загрузите их на GitHub
+    const PHOTOS = [
+      {
+        group: 'Кузовные работы',
+        title: 'Подготовка и покраска кузова',
+        desc: 'Восстановление поверхности и окрасочные работы.',
+        img: 'https://grandcity.com/wp-content/uploads/2020/09/redcar-painting.jpg'
+      },
+      {
+        group: 'Слесарно-монтажные работы',
+        title: 'Слесарный цех и подъёмники',
+        desc: 'Обслуживание подвески, тормозов и узлов автомобиля.',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Fotograf%C3%ADa_de_taller.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original'
+      },
+      {
+        group: 'Ремонт ДВС',
+        title: 'Работы по двигателю',
+        desc: 'Диагностика, разборка и ремонт агрегатов ДВС.',
+        img: 'https://1car.sg/_astro/engine-repair-workshop-sin-ming.CCnzCzI-_1J23rT.webp'
+      }
+    ];
+
+    const grid = document.getElementById('photo-grid');
+    function drawPhotos(filter = 'all') {
+      const list = filter === 'all' ? PHOTOS : PHOTOS.filter(p => p.group === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="photo-card">
+          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="photo-body">
+            <span class="tag">${p.group}</span>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+    drawPhotos();
+
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      drawPhotos(btn.dataset.filter);
+    });
+
+    function pickGroup(groupName) {
+      document.getElementById('workGroup').value = groupName;
+      document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('car').focus();
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    const form = document.getElementById('req-form');
+    const msg = document.getElementById('msg');
+    const sendBtn = document.getElementById('send-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const workGroup = document.getElementById('workGroup').value;
+      const car = document.getElementById('car').value.trim();
+      const year = document.getElementById('year').value.trim();
+      const problem = document.getElementById('problem').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const name = document.getElementById('name').value.trim() || 'Не указано';
+
+      const text =
+        `🛠 <b>Новая заявка — АвтоКлиника+</b>\n` +
+        `<b>Группа работ:</b> ${esc(workGroup)}\n` +
+        `<b>Автомобиль:</b> ${esc(car)}, ${esc(year)} г.\n` +
+        `<b>Проблема:</b> ${esc(problem)}\n` +
+        `<b>Контакты:</b> ${esc(contact)}\n` +
+        `<b>Имя:</b> ${esc(name)}`;
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Отправка...';
+      msg.className = 'msg';
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_CONFIG.token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: BOT_CONFIG.chatId,
+            text,
+            parse_mode: 'HTML'
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.description || 'Ошибка отправки');
+
+        msg.className = 'msg ok';
+        msg.textContent = 'Заявка отправлена в Telegram. Мы свяжемся с вами по указанным контактам.';
+        form.reset();
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Не удалось отправить заявку: ' + err.message;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Отправить заявку';
+      }
+    });
+  </script>
+</body>
+</html>
